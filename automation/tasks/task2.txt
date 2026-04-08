@@ -1,0 +1,9 @@
+Add a new GET endpoint in StudentController.
+
+Endpoint path: /student-count
+
+The endpoint should return the total number of students using StudentRepository.count().
+
+Return type: long
+
+Call StudentService to fetch the count instead of directly using repository.

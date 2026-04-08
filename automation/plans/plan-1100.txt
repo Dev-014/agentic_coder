@@ -1,0 +1,36 @@
+PLAN_FOR_TASK: 1100
+**Implementation Steps**
+
+1. **StudentService**
+   - Add a new public method `getStudentById(Long id)`.
+   - Inside the method:
+     - Validate the `id`; if `id <= 0` throw `IllegalArgumentException` with message *“Invalid student id”*.
+     - Retrieve the student from the repository (or underlying data source) by the given `id`.
+     - If the result is `null`/empty, throw `StudentNotFoundException` with message *“Student not found”*.
+     - Return the found `Student` object.
+
+2. **StudentController**
+   - Add a new handler method annotated with `@GetMapping("/{id}")`.
+   - Method signature: `public ResponseEntity<Student> getStudent(@PathVariable Long id)`.
+   - Call `studentService.getStudentById(id)` and wrap the returned `Student` in `ResponseEntity.ok(...)`.
+   - Ensure the existing `POST /students` endpoint, its `@Valid` usage, and constructor‑based injection remain unchanged.
+
+3. **StudentNotFoundException**
+   - Verify the class exists under `com.schoolerp.app.exception`.
+   - If missing, create it:
+     - Declare the class as `public class StudentNotFoundException extends RuntimeException`.
+     - Provide a constructor that accepts a `String` message and passes it to the superclass.
+
+4. **GlobalExceptionHandler**
+   - Open the class handling global exceptions.
+   - Add a new method annotated with `@ExceptionHandler(StudentNotFoundException.class)`.
+   - Method returns `ResponseEntity<String>` with body `"error-student-not-found"` and HTTP status `NOT_FOUND`.
+   - Keep the existing `MethodArgumentNotValidException` handler untouched.
+
+5. **Compile‑time Checks**
+   - Ensure all new imports (e.g., `Student`, `StudentNotFoundException`, `ResponseEntity`, `HttpStatus`) are added.
+   - Verify that the service method is referenced correctly from the controller.
+   - Run the project’s unit/integration tests to confirm that:
+     - GET `/students/{id}` returns 200 with the student when the id is valid and exists.
+     - Invalid ids trigger `IllegalArgumentException` (handled by existing mechanisms).
+     - Non‑existent ids trigger the new `StudentNotFoundException` handler returning 404 with the specified error body.

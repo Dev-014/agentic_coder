@@ -1,0 +1,6 @@
+PLAN_FOR_TASK: 
+ 1. Create package `com.schoolerp.app.exception`.
+2. Create class `GlobalExceptionHandler` in the package.
+3. Annotate `GlobalExceptionHandler` with `@RestControllerAdvice`.
+4. In `GlobalExceptionHandler`, create a method to handle `IllegalArgumentException` and return a response with HTTP status 400 and body "error-invalid-request".
+5. Modify `StudentController` to throw `IllegalArgumentException` with message "Invalid student id" when `id <= 0` instead of returning a bad request response directly.

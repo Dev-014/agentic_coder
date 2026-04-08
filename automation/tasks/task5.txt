@@ -1,0 +1,9 @@
+Add a new API endpoint to return the average age of all students.
+
+Requirements:
+1. Endpoint: GET /students/average-age
+2. Add method getAverageAge() in StudentController
+3. Add method getAverageAge() in StudentService
+4. Use StudentRepository to calculate the average age
+5. Return double value
+6. Do not modify existing methods

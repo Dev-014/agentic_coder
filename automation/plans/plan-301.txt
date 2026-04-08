@@ -1,0 +1,7 @@
+PLAN_FOR_TASK: 301
+ 1. Create `StudentService` class in the `service` package with a `getStatus()` method returning "student-service-active".
+2. Create `StudentController` class in the `controller` package with a GET endpoint `/students/status` that injects `StudentService` via constructor and returns the result of `getStatus()`.
+3. Annotate `StudentService` with `@Service`.
+4. Annotate `StudentController` with `@RestController` and `@RequestMapping("/students")`.
+5. Inject `StudentService` into `StudentController` using constructor injection with `@Autowired`.
+6. Implement the GET endpoint method in `StudentController` with `@GetMapping("/status")` and return the status string.

@@ -1,0 +1,29 @@
+ diff --git a/school-erp/backend-java/src/main/java/com/schoolerp/app/controller/PingController.java b/school-erp/backend-java/src/main/java/com/schoolerp/app/controller/PingController.java
+new file mode 100644
+index 0000000..1234567
+--- /dev/null
++++ b/school-erp/backend-java/src/main/java/com/schoolerp/app/controller/PingController.java
+@@ -0,0 +1,17 @@
++package com.schoolerp.app.controller;
++
++import org.springframework.web.bind.annotation.GetMapping;
++import org.springframework.web.bind.annotation.RestController;
++
++@RestController
++public class PingController {
++
++    @GetMapping("/ping")
++    public String ping() {
++        return "pong";
++    }
++}
+diff --git a/school-erp/backend-java/src/main/resources/static/swagger.yaml b/school-erp/backend-java/src/main/resources/static/swagger.yaml
+--- a/school-erp/backend-java/src/main/resources/static/swagger.yaml
++++ b/school-erp/backend-java/src/main/resources/static/swagger.yaml
+@@ -0,0 +1,12 @@
++openapi: 3.0.1
++info:
++  title: School ERP API
++  version: 1.0.0
++paths:
++ 

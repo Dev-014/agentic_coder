@@ -1,0 +1,18 @@
+PLAN_FOR_TASK: 500
+ 1. **Create DTO Class:**
+   - Define `StudentCreateRequest` class in `com.schoolerp.app.dto` package.
+   - Add `name` field with `@NotBlank` validation.
+   - Add `age` field with `@NotNull` validation.
+
+2. **Modify StudentController:**
+   - Add a new POST endpoint mapping to `/students`.
+   - Use `@RequestBody` to bind the request to `StudentCreateRequest` object.
+   - Apply `@Valid` annotation to the request object.
+   - Return a response string in the format `"created-" + name`.
+
+3. **Create Integration Test:**
+   - Create `StudentControllerTest` class in `src/test/java/com/schoolerp/app/controller/StudentControllerTest.java`.
+   - Annotate the class with `@SpringBootTest`.
+   - Write a test method to send a POST request to `/students` with a valid JSON payload.
+   - Assert that the response status is 200 OK.
+   - Verify the response body matches the expected `"created-" + name` format.

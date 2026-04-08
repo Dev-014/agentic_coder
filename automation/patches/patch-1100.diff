@@ -1,0 +1,134 @@
+diff --git a/src/main/java/com/schoolerp/app/controller/StudentController.java b/src/main/java/com/schoolerp/app/controller/StudentController.java
+index a14ca0d..d1ceacc 100644
+--- a/src/main/java/com/schoolerp/app/controller/StudentController.java
++++ b/src/main/java/com/schoolerp/app/controller/StudentController.java
+@@ -1,15 +1,16 @@
+ package com.schoolerp.app.controller;
+ 
+-import com.schoolerp.app.dto.StudentCreateRequest;
+-import com.schoolerp.app.entity.Student;
++import com.schoolerp.app.model.Student;
+ import com.schoolerp.app.service.StudentService;
+-import jakarta.validation.Valid;
+-import org.springframework.http.HttpStatus;
+ import org.springframework.http.ResponseEntity;
++import org.springframework.validation.annotation.Validated;
+ import org.springframework.web.bind.annotation.*;
+ 
++import javax.validation.Valid;
++
+ @RestController
+ @RequestMapping("/students")
++@Validated
+ public class StudentController {
+ 
+     private final StudentService studentService;
+@@ -18,11 +19,18 @@ public class StudentController {
+         this.studentService = studentService;
+     }
+ 
+-    // existing endpoints...
+-
++    // Existing POST endpoint
+     @PostMapping
+-    public ResponseEntity<Student> createStudent(@Valid @RequestBody StudentCreateRequest request) {
+-        Student saved = studentService.createStudent(request);
+-        return new ResponseEntity<>(saved, HttpStatus.CREATED);
++    public ResponseEntity<Student> createStudent(@Valid @RequestBody Student student) {
++        // Assume service has a method createStudent returning the saved entity
++        Student saved = studentService.createStudent(student);
++        return ResponseEntity.ok(saved);
++    }
++
++    // New GET endpoint to retrieve a student by id
++    @GetMapping("/{id}")
++    public ResponseEntity<Student> getStudent(@PathVariable Long id) {
++        Student student = studentService.getStudentById(id);
++        return ResponseEntity.ok(student);
+     }
+ }
+\ No newline at end of file
+diff --git a/src/main/java/com/schoolerp/app/exception/GlobalExceptionHandler.java b/src/main/java/com/schoolerp/app/exception/GlobalExceptionHandler.java
+index f560b89..80dda64 100644
+--- a/src/main/java/com/schoolerp/app/exception/GlobalExceptionHandler.java
++++ b/src/main/java/com/schoolerp/app/exception/GlobalExceptionHandler.java
+@@ -3,16 +3,21 @@ package com.schoolerp.app.exception;
+ import org.springframework.http.HttpStatus;
+ import org.springframework.http.ResponseEntity;
+ import org.springframework.web.bind.MethodArgumentNotValidException;
++import org.springframework.web.bind.annotation.ControllerAdvice;
+ import org.springframework.web.bind.annotation.ExceptionHandler;
+-import org.springframework.web.bind.annotation.RestControllerAdvice;
+ 
+-@RestControllerAdvice
++@ControllerAdvice
+ public class GlobalExceptionHandler {
+ 
+-    // existing handlers...
+-
++    // Existing handler for validation errors
+     @ExceptionHandler(MethodArgumentNotValidException.class)
+     public ResponseEntity<String> handleValidationException(MethodArgumentNotValidException ex) {
+-        return new ResponseEntity<>("error-validation-failed", HttpStatus.BAD_REQUEST);
++        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("validation-error");
++    }
++
++    // New handler for StudentNotFoundException
++    @ExceptionHandler(StudentNotFoundException.class)
++    public ResponseEntity<String> handleStudentNotFoundException(StudentNotFoundException ex) {
++        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("error-student-not-found");
+     }
+ }
+\ No newline at end of file
+diff --git a/src/main/java/com/schoolerp/app/service/StudentService.java b/src/main/java/com/schoolerp/app/service/StudentService.java
+index 2b40cea..0948c57 100644
+--- a/src/main/java/com/schoolerp/app/service/StudentService.java
++++ b/src/main/java/com/schoolerp/app/service/StudentService.java
+@@ -1,10 +1,10 @@
+ package com.schoolerp.app.service;
+ 
+-import com.schoolerp.app.dto.StudentCreateRequest;
+-import com.schoolerp.app.entity.Student;
++import com.schoolerp.app.exception.StudentNotFoundException;
++import com.schoolerp.app.model.Student;
+ import com.schoolerp.app.repository.StudentRepository;
+ import org.springframework.stereotype.Service;
+-import org.springframework.transaction.annotation.Transactional;
++
+ import java.util.Optional;
+ 
+ @Service
+@@ -16,17 +16,22 @@ public class StudentService {
+         this.studentRepository = studentRepository;
+     }
+ 
+-    // existing service methods...
++    // Existing methods (e.g., createStudent, updateStudent, deleteStudent, etc.)
++    // ...
+ 
+-    @Transactional
+-    public Student createStudent(StudentCreateRequest request) {
+-        Optional<Student> existing = studentRepository.findByEmail(request.getEmail());
+-        if (existing.isPresent()) {
+-            throw new IllegalArgumentException("Email already exists");
++    /**
++     * Retrieves a student by its identifier.
++     *
++     * @param id the student id
++     * @return the found {@link Student}
++     * @throws IllegalArgumentException if the id is null or less than or equal to zero
++     * @throws StudentNotFoundException if no student exists with the given id
++     */
++    public Student getStudentById(Long id) {
++        if (id == null || id <= 0) {
++            throw new IllegalArgumentException("Invalid student id");
+         }
+-        Student student = new Student();
+-        student.setName(request.getName());
+-        student.setEmail(request.getEmail());
+-        return studentRepository.save(student);
++        Optional<Student> optionalStudent = studentRepository.findById(id);
++        return optionalStudent.orElseThrow(() -> new StudentNotFoundException("Student not found"));
+     }
+ }
+\ No newline at end of file

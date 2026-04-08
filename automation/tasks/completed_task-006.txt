@@ -1,0 +1,6 @@
+TASK_ID: 006
+TYPE: BACKEND
+ACTION: ADD_API
+DESCRIPTION: Create a new GET API /healthz that returns "ok".
+TARGET: backend-java
+STATUS: NEW

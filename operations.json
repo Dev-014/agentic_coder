@@ -1,0 +1,14 @@
+[
+  {
+    "file": "src/TestClass.java",
+    "class": "TestClass",
+    "type": "add_field",
+    "code": "private int age;"
+  },
+  {
+    "file": "src/TestClass.java",
+    "class": "TestClass",
+    "type": "add_method",
+    "code": "public void printAge() { System.out.println(age); }"
+  }
+]

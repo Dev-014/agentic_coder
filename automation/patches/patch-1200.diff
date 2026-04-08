@@ -1,0 +1,152 @@
+diff --git a/src/main/java/com/schoolerp/app/controller/StudentController.java b/src/main/java/com/schoolerp/app/controller/StudentController.java
+index d1ceacc..af743b5 100644
+--- a/src/main/java/com/schoolerp/app/controller/StudentController.java
++++ b/src/main/java/com/schoolerp/app/controller/StudentController.java
+@@ -1,36 +1,57 @@
+ package com.schoolerp.app.controller;
+ 
+-import com.schoolerp.app.model.Student;
+-import com.schoolerp.app.service.StudentService;
+-import org.springframework.http.ResponseEntity;
+-import org.springframework.validation.annotation.Validated;
+ import org.springframework.web.bind.annotation.*;
+-
+-import javax.validation.Valid;
++import org.springframework.http.ResponseEntity;
++import org.springframework.beans.factory.annotation.Autowired;
++import com.schoolerp.app.service.StudentService;
++import com.schoolerp.app.model.Student;
++import java.util.List;
+ 
+ @RestController
+ @RequestMapping("/students")
+-@Validated
+ public class StudentController {
+ 
+     private final StudentService studentService;
+ 
++    @Autowired
+     public StudentController(StudentService studentService) {
+         this.studentService = studentService;
+     }
+ 
+-    // Existing POST endpoint
+-    @PostMapping
+-    public ResponseEntity<Student> createStudent(@Valid @RequestBody Student student) {
+-        // Assume service has a method createStudent returning the saved entity
+-        Student saved = studentService.createStudent(student);
+-        return ResponseEntity.ok(saved);
++    @GetMapping
++    public ResponseEntity<List<Student>> getAllStudents() {
++        return ResponseEntity.ok(studentService.getAllStudents());
+     }
+ 
+-    // New GET endpoint to retrieve a student by id
+     @GetMapping("/{id}")
+-    public ResponseEntity<Student> getStudent(@PathVariable Long id) {
+-        Student student = studentService.getStudentById(id);
+-        return ResponseEntity.ok(student);
++    public ResponseEntity<Student> getStudentById(@PathVariable Long id) {
++        return studentService.getStudentById(id)
++                .map(ResponseEntity::ok)
++                .orElse(ResponseEntity.notFound().build());
++    }
++
++    @PostMapping
++    public ResponseEntity<Student> createStudent(@RequestBody Student student) {
++        Student created = studentService.createStudent(student);
++        return ResponseEntity.status(201).body(created);
++    }
++
++    @PutMapping("/{id}")
++    public ResponseEntity<Student> updateStudent(@PathVariable Long id, @RequestBody Student student) {
++        Student updated = studentService.updateStudent(id, student);
++        return ResponseEntity.ok(updated);
++    }
++
++    @DeleteMapping("/{id}")
++    public ResponseEntity<Void> deleteStudent(@PathVariable Long id) {
++        studentService.deleteStudent(id);
++        return ResponseEntity.noContent().build();
++    }
++
++    // New endpoint to get student count
++    @GetMapping("/count")
++    public ResponseEntity<Long> countStudents() {
++        long count = studentService.countStudents();
++        return ResponseEntity.ok(count);
+     }
+ }
+\ No newline at end of file
+diff --git a/src/main/java/com/schoolerp/app/service/StudentService.java b/src/main/java/com/schoolerp/app/service/StudentService.java
+index 0948c57..e0686fb 100644
+--- a/src/main/java/com/schoolerp/app/service/StudentService.java
++++ b/src/main/java/com/schoolerp/app/service/StudentService.java
+@@ -1,10 +1,10 @@
+ package com.schoolerp.app.service;
+ 
+-import com.schoolerp.app.exception.StudentNotFoundException;
+-import com.schoolerp.app.model.Student;
+-import com.schoolerp.app.repository.StudentRepository;
+ import org.springframework.stereotype.Service;
+-
++import org.springframework.beans.factory.annotation.Autowired;
++import com.schoolerp.app.repository.StudentRepository;
++import com.schoolerp.app.model.Student;
++import java.util.List;
+ import java.util.Optional;
+ 
+ @Service
+@@ -12,26 +12,34 @@ public class StudentService {
+ 
+     private final StudentRepository studentRepository;
+ 
++    @Autowired
+     public StudentService(StudentRepository studentRepository) {
+         this.studentRepository = studentRepository;
+     }
+ 
+-    // Existing methods (e.g., createStudent, updateStudent, deleteStudent, etc.)
+-    // ...
+-
+-    /**
+-     * Retrieves a student by its identifier.
+-     *
+-     * @param id the student id
+-     * @return the found {@link Student}
+-     * @throws IllegalArgumentException if the id is null or less than or equal to zero
+-     * @throws StudentNotFoundException if no student exists with the given id
+-     */
+-    public Student getStudentById(Long id) {
+-        if (id == null || id <= 0) {
+-            throw new IllegalArgumentException("Invalid student id");
+-        }
+-        Optional<Student> optionalStudent = studentRepository.findById(id);
+-        return optionalStudent.orElseThrow(() -> new StudentNotFoundException("Student not found"));
++    public List<Student> getAllStudents() {
++        return studentRepository.findAll();
++    }
++
++    public Optional<Student> getStudentById(Long id) {
++        return studentRepository.findById(id);
++    }
++
++    public Student createStudent(Student student) {
++        return studentRepository.save(student);
++    }
++
++    public Student updateStudent(Long id, Student student) {
++        student.setId(id);
++        return studentRepository.save(student);
++    }
++
++    public void deleteStudent(Long id) {
++        studentRepository.deleteById(id);
++    }
++
++    // New method to count students
++    public long countStudents() {
++        return studentRepository.count();
+     }
+ }
+\ No newline at end of file

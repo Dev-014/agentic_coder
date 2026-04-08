@@ -1,0 +1,11 @@
+diff --git a/src/main/java/com/schoolerp/app/controller/StudentController.java b/src/main/java/com/schoolerp/app/controller/StudentController.java
+--- a/src/main/java/com/schoolerp/app/controller/StudentController.java
++++ b/src/main/java/com/schoolerp/app/controller/StudentController.java
+@@ -1,6 +1,7 @@
+package com.schoolerp.app.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
++import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController

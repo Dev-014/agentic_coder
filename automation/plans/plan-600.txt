@@ -1,0 +1,7 @@
+PLAN_FOR_TASK: 600
+ 1. Locate the existing `StudentController` class in the project.
+2. Within the `StudentController` class, add a new method annotated with `@GetMapping("/ping")`.
+3. Implement the `ping()` method to return the string "pong".
+4. Ensure the new method is added without altering any existing code in the file.
+5. Verify that the package declaration and other existing annotations remain unchanged.
+6. Confirm that no other modifications are made to the file.

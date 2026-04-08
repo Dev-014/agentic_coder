@@ -1,0 +1,6 @@
+TASK_ID: 003
+TYPE: AUTOMATION
+ACTION: BUILD_EXECUTOR
+DESCRIPTION: Implement a safe executor that can apply patches to the correct backend path, validate package/folder alignment, log success or failure, and produce an execution report.
+TARGET: clawbot
+STATUS: NEW

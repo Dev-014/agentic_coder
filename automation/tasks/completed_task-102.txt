@@ -1,0 +1,7 @@
+TASK_ID: 102
+TYPE: BACKEND
+ACTION: MODIFY_API
+DESCRIPTION: Modify the existing /stage1 API to return "ok-stage1-updated".
+TARGET: backend-java
+STATUS: NEW
+

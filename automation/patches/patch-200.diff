@@ -1,0 +1,40 @@
+diff --git a/src/main/java/com/schoolerp/app/entity/Course.java
+new file mode 100644
+index 0000000..1234567
+--- /dev/null
++++ b/src/main/java/com/schoolerp/app/entity/Course.java
+@@ -0,0 +1,25 @@
++package com.schoolerp.app.entity;
++
++import jakarta.persistence.Entity;
++import jakarta.persistence.GeneratedValue;
++import jakarta.persistence.GenerationType;
++import jakarta.persistence.Id;
++import jakarta.validation.constraints.NotBlank;
++import jakarta.validation.constraints.NotNull;
++import org.hibernate.validator.constraints.UniqueElements;
++
++@Entity
++public class Course {
++    @Id
++    @GeneratedValue(strategy = GenerationType.IDENTITY)
++    private Long id;
++
++    @NotBlank
++    private String name;
++
++    @NotBlank
++    @UniqueElements
++    private String code;
++
++    @NotNull
++    private Integer credits;
++
++    // getters and setters
++}
+diff --git a/src/main/java/com/schoolerp/app/controller/CourseController.java
+new file mode 100644
+index 0000000..89abcde
+--- /dev/null
++++ b/src/main/java/com/schoolerp/app/controller/CourseController.java
+@@ -

@@ -1,0 +1,7 @@
+PLAN_FOR_TASK: 001
+ 1. Create a new controller class in the existing Spring Boot application.
+2. Define a GET mapping for the endpoint "/version".
+3. Implement the endpoint to return a simple string response "v1".
+4. Ensure proper exception handling is in place for the new endpoint.
+5. Integrate the new controller into the application's component scan.
+6. Document the new API in the application's documentation.

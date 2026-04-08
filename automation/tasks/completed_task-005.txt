@@ -1,0 +1,6 @@
+TASK_ID: 005
+TYPE: AUTOMATION
+ACTION: INVOKE_PLANNER
+DESCRIPTION: Update run.sh to automatically invoke planner.sh for each task and save the generated plan to automation/plans/.
+TARGET: clawbot
+STATUS: NEW

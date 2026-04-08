@@ -1,0 +1,27 @@
+diff --git a/src/main/java/com/schoolerp/app/controller/StageController.java
+--- a/src/main/java/com/schoolerp/app/controller/StageController.java
++++ b/src/main/java/com/schoolerp/app/controller/StageController.java
+@@ -15,7 +15,7 @@
+
+@GetMapping("/stage1")
+public ResponseEntity<String> getStage1() {
+-        return ResponseEntity.ok("ok-stage1");
++        return ResponseEntity.ok("ok-stage1-updated");
+}
+
+// Other endpoint definitions...
+diff --git a/src/main/resources/api-docs/stage1.yaml
+--- a/src/main/resources/api-docs/stage1.yaml
++++ b/src/main/resources/api-docs/stage1.yaml
+@@ -5,5 +5,5 @@
+responses:
+'200':
+description: OK
+content:
+text/plain:
+-          schema:
+-            type: string
+-            example: ok-stage1
++          schema:
++            type: string
++            example: ok-stage1-updated

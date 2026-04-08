@@ -1,0 +1,60 @@
+TASK_ID: 1100
+
+Objective:
+
+Add a new GET endpoint to fetch a student by ID without removing or modifying the existing POST /students endpoint or validation handler.
+
+Requirements:
+1️⃣ Modify StudentService
+
+Add method:
+
+public Student getStudentById(Long id)
+
+Rules:
+
+If id <= 0 → throw IllegalArgumentException("Invalid student id")
+
+If student not found → throw StudentNotFoundException("Student not found")
+
+Otherwise return Student
+
+2️⃣ Modify StudentController
+
+Add:
+
+@GetMapping("/{id}")
+public ResponseEntity<Student> getStudent(@PathVariable Long id)
+
+Return 200 OK with Student.
+
+MPORTANT:
+
+Do NOT remove existing POST endpoint
+
+Do NOT modify createStudent method
+
+Do NOT remove @Valid usage
+
+Do NOT remove constructor injection
+
+3️⃣ GlobalExceptionHandler
+
+If StudentNotFoundException handler does not exist:
+
+Add:
+
+@ExceptionHandler(StudentNotFoundException.class)
+public ResponseEntity<String> handleStudentNotFoundException(StudentNotFoundException ex) {
+    return new ResponseEntity<>("error-student-not-found", HttpStatus.NOT_FOUND);
+}
+
+⚠️ Do NOT remove existing MethodArgumentNotValidException handler.
+
+4️⃣ If StudentNotFoundException class does not exist
+
+Create it:
+
+package com.schoolerp.app.exception;
+
+Extends RuntimeException.

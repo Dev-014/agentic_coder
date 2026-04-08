@@ -1,0 +1,2 @@
+Add GET endpoint /version in StudentController
+Return string "v1"

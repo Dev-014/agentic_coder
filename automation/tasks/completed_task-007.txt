@@ -1,0 +1,6 @@
+TASK_ID: 007
+TYPE: AUTOMATION
+ACTION: BUILD_EXECUTOR_PATCH_MODE
+DESCRIPTION: Implement executor.sh that takes a plan file and generates a git-style patch file WITHOUT applying it.
+TARGET: clawbot
+STATUS: NEW

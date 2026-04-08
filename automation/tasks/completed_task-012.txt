@@ -1,0 +1,7 @@
+TASK_ID: 012
+TYPE: BACKEND
+ACTION: ADD_API
+DESCRIPTION: Create GET API /alive that returns "yes".
+TARGET: backend-java
+STATUS: NEW
+

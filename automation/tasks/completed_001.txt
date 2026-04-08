@@ -1,0 +1,6 @@
+TASK_ID: 001
+TYPE: BACKEND
+ACTION: ADD_API
+DESCRIPTION: Create a new GET API /version that returns "v1"
+STACK: Java Spring Boot
+RISK: LOW

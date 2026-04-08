@@ -1,0 +1,16 @@
+TASK_ID: 600
+
+Modify existing StudentController:
+
+1. Keep everything as-is.
+2. Add a new GET endpoint:
+
+@GetMapping("/ping")
+public String ping() {
+    return "pong";
+}
+
+Do not change package.
+Do not rewrite whole file.
+Do not recreate file.
+Only modify existing file.

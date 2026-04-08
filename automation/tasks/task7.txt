@@ -1,0 +1,3 @@
+Add a new REST endpoint GET /health that returns "Service is running".
+Create a new controller named HealthController if it does not exist.
+Return ResponseEntity<String>.

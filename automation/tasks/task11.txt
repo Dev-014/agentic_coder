@@ -1,0 +1,3 @@
+Add a method in StudentService class named ping.
+
+Method should return String "pong".

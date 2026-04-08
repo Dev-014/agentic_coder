@@ -1,0 +1,7 @@
+PLAN_FOR_TASK: 800
+ 1. Create package `com.schoolerp.app.exception` in the project's source directory.
+2. Create class `GlobalExceptionHandler` within the newly created package.
+3. Annotate `GlobalExceptionHandler` with `@RestControllerAdvice`.
+4. Implement exception handling method for `IllegalArgumentException` in `GlobalExceptionHandler` to return HTTP 400 with body "error-invalid-request".
+5. Modify `StudentController.java` to include validation for `id` parameter.
+6. In `StudentController`, throw `IllegalArgumentException` with message "Invalid student id" when `id <= 0`.

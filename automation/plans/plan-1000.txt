@@ -1,0 +1,31 @@
+PLAN_FOR_TASK: 1000
+**Implementation Steps**
+
+1. **Create Exception Package**
+   - Add a new package `com.schoolerp.app.exception`.
+
+2. **Define Custom Exception**
+   - Inside the new package, create class `StudentNotFoundException`.
+   - Extend `RuntimeException`.
+   - Provide a constructor that accepts a `String message` and passes it to the superclass.
+
+3. **Update `StudentService`**
+   - In the method that retrieves a student by ID, insert validation logic:
+     - If `id <= 0`, throw `IllegalArgumentException` with message `"Invalid student id"`.
+     - If `id > 0 && id == 404`, throw `StudentNotFoundException` with message `"Student not found"`.
+     - Otherwise, return the string `"student-" + id`.
+
+4. **Create/Modify Global Exception Handler**
+   - In `com.schoolerp.app.exception`, add a class annotated with `@RestControllerAdvice`.
+   - Implement two handler methods:
+     - One handling `IllegalArgumentException`, returning HTTP **400** and body `"error-invalid-request"`.
+     - One handling `StudentNotFoundException`, returning HTTP **404** and body `"error-student-not-found"`.
+
+5. **Adjust `StudentController`**
+   - Keep the existing `GET /students/{id}` endpoint unchanged; remove any try‑catch blocks so that exceptions propagate.
+   - Add a new endpoint `GET /students/ping` that returns HTTP **200** with body `"student-service-running"`.
+
+6. **Verification**
+   - Ensure all new classes are placed in the correct package.
+   - Confirm that the application compiles with the new exception and handler.
+   - Test the endpoints to verify proper status codes and response bodies for each scenario.

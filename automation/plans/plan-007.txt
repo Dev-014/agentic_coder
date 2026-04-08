@@ -1,0 +1,8 @@
+PLAN_FOR_TASK: 007
+ 1. Design the `executor.sh` script to accept a plan file as input.
+2. Parse the plan file to extract the necessary changes (additions, modifications, deletions).
+3. Generate a git-style patch file based on the extracted changes.
+4. Ensure the generated patch file does not apply the changes to the actual codebase.
+5. Implement error handling for invalid plan files or failed patch generation.
+6. Test the script with various plan files to ensure correct patch generation.
+7. Document the usage and requirements for the `executor.sh` script.

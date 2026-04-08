@@ -1,0 +1,45 @@
+TASK_ID: 1200
+Objective:
+
+Add a new endpoint to count total students.
+
+Requirements
+Modify StudentService
+
+Add:
+
+public long countStudents()
+
+Return:
+
+return studentRepository.count();
+Modify StudentController
+
+Add:
+
+@GetMapping("/count")
+public ResponseEntity<Long> countStudents()
+
+Return 200 OK with count.
+
+STRICT RULES
+
+DO NOT modify createStudent
+
+DO NOT modify getStudentById
+
+DO NOT modify DTO
+
+DO NOT modify validation imports
+
+DO NOT modify exception handler
+
+DO NOT change any existing response messages
+
+DO NOT change any HTTP status codes
+
+DO NOT rename any imports
+
+DO NOT switch jakarta ↔ javax
+
+Only add new method

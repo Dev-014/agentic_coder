@@ -1,0 +1,13 @@
+TASK_ID: 303
+
+Add a new API endpoint to return student details by ID.
+
+Requirements:
+1. Modify existing StudentController.
+2. Add GET endpoint: /students/{id}
+3. Return ResponseEntity<String>
+4. If id <= 0 return HTTP 400 with body "invalid-id"
+5. If id > 0 return HTTP 200 with body "student-" + id
+6. Do NOT create new Application class.
+7. Use correct base package.
+8. Follow strict git diff rules.

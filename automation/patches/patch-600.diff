@@ -1,0 +1,13 @@
+diff --git a/src/main/java/com/schoolerp/app/controller/StudentController.java b/src/main/java/com/schoolerp/app/controller/StudentController.java
+--- a/src/main/java/com/schoolerp/app/controller/StudentController.java
++++ b/src/main/java/com/schoolerp/app/controller/StudentController.java
+@@ -0,0 +1,5 @@
++@RestController
++@RequestMapping("/api/students")
++public class StudentController {
++
++    @GetMapping("/ping")
++    public String ping() {
++        return "pong";
++    }
++

@@ -1,0 +1,64 @@
+TASK_ID: 1000
+
+Title: Introduce Custom Business Exception and Enhance Error Handling
+
+Objective:
+Improve error handling by introducing a custom exception and updating the global exception mechanism.
+
+Requirements:
+
+1. Create new package:
+   com.schoolerp.app.exception
+
+2. Create new custom exception class:
+   StudentNotFoundException
+
+   - It must extend RuntimeException.
+   - It must have a constructor accepting a String message.
+
+3. Modify StudentService:
+
+   - If id <= 0:
+       throw new IllegalArgumentException("Invalid student id");
+
+   - If id > 0 AND id == 404:
+       throw new StudentNotFoundException("Student not found");
+
+   - Otherwise:
+       return "student-" + id;
+
+4. Modify or create GlobalExceptionHandler in:
+   com.schoolerp.app.exception
+
+   Add the following:
+
+   - @RestControllerAdvice
+
+   - Handle IllegalArgumentException:
+       Return HTTP 400
+       Body: "error-invalid-request"
+
+   - Handle StudentNotFoundException:
+       Return HTTP 404
+       Body: "error-student-not-found"
+
+5. Modify StudentController:
+
+   - Keep existing endpoint:
+       GET /students/{id}
+
+   - Do NOT catch exceptions manually.
+   - Let exceptions propagate to GlobalExceptionHandler.
+
+6. Add a new endpoint in StudentController:
+
+   GET /students/ping
+
+   - Returns:
+       HTTP 200
+       Body: "student-service-running"
+
+7. Do NOT modify any other existing files.
+8. Do NOT change package structure except what is specified.
+9. Do NOT modify the main Application class.
+10. Return full updated content for modified files.

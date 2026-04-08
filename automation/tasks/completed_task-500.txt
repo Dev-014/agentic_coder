@@ -1,0 +1,25 @@
+TASK_ID: 500
+
+Requirement:
+
+1. Create a new DTO class:
+   Package: com.schoolerp.app.dto
+   Class: StudentCreateRequest
+   Fields:
+     - String name (must be @NotBlank)
+     - Integer age (must be @NotNull)
+
+2. Modify existing StudentController:
+   - Add POST endpoint: /students
+   - Accept StudentCreateRequest as @RequestBody
+   - Add @Valid annotation
+   - Return "created-" + name
+
+3. Create integration test:
+   Path:
+   src/test/java/com/schoolerp/app/controller/StudentControllerTest.java
+
+   The test should:
+   - Use @SpringBootTest
+   - Test POST /students with valid JSON
+   - Assert status 200

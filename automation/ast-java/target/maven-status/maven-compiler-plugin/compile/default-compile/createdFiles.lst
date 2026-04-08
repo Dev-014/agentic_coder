@@ -1,0 +1,9 @@
+com/clawbot/ast/ProjectIndexer.class
+com/clawbot/ast/AstModifier.class
+com/clawbot/ast/OperationType.class
+com/clawbot/ast/BackupManager.class
+com/clawbot/ast/AstEngine$1.class
+com/clawbot/ast/ProjectRefactorEngine.class
+com/clawbot/ast/AstOperation.class
+com/clawbot/ast/FileMover.class
+com/clawbot/ast/AstEngine.class

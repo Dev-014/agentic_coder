@@ -1,0 +1,33 @@
+ diff --git a/src/main/java/com/schoolerp/app/controller/HealthController.java
+new file mode 100644
+index 0000000..1234567
+--- /dev/null
++++ b/src/main/java/com/schoolerp/app/controller/HealthController.java
+@@ -0,0 +1,34 @@
++package com.schoolerp.app.controller;
++
++import org.springframework.http.HttpStatus;
++import org.springframework.http.ResponseEntity;
++import org.springframework.web.bind.annotation.GetMapping;
++import org.springframework.web.bind.annotation.RestController;
++
++@RestController
++public class HealthController {
++
++    @GetMapping("/alive")
++    public ResponseEntity<String> alive() {
++        return new ResponseEntity<>("yes", HttpStatus.OK);
++    }
++}
+diff --git a/src/main/java/com/schoolerp/app/doc/v3/api/HealthApi.java
+new file mode 100644
+index 0000000..89abcdef
+--- /dev/null
++++ b/src/main/java/com/schoolerp/app/doc/v3/api/HealthApi.java
+@@ -0,0 +1,25 @@
++package com.schoolerp.app.doc.v3.api;
++
++import io.swagger.annotations.Api;
++import io.swagger.annotations.ApiOperation;
++import org.springframework.web.bind.annotation.GetMapping;
++import

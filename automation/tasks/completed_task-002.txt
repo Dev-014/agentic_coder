@@ -1,0 +1,6 @@
+TASK_ID: 002
+TYPE: AUTOMATION
+ACTION: APPLY_PATCH
+DESCRIPTION: Enable ClawBot to apply code changes automatically using git patch instead of only generating plans
+TARGET: clawbot
+STATUS: NEW

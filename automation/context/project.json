@@ -1,0 +1,9 @@
+{
+  "project_name": "school-erp",
+  "backend_root": "/school-erp/backend-java",
+  "base_package": "com.schoolerp.app",
+  "application_class": "com.schoolerp.app.Application",
+  "java_version": "17",
+  "framework": "spring-boot"
+}
+

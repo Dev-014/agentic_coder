@@ -1,0 +1,5 @@
+PLAN_FOR_TASK: 601
+ 1. Create a new class `StudentController` in the `controller` package.
+2. Implement a GET endpoint mapping for `/students/ping` in `StudentController`.
+3. Ensure the endpoint returns the response "pong".
+4. Integrate `StudentController` into the application's controller registry.

@@ -1,0 +1,95 @@
+diff --git a/pom.xml b/pom.xml
+index 06544f7..6c71ef8 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -20,10 +20,26 @@
+     </properties>
+ 
+     <dependencies>
+-        <dependency>
+-            <groupId>org.springframework.boot</groupId>
+-            <artifactId>spring-boot-starter-web</artifactId>
+-        </dependency>
++          <dependency>
++        <groupId>org.springframework.boot</groupId>
++        <artifactId>spring-boot-starter-web</artifactId>
++    </dependency>
++
++    <dependency>
++        <groupId>org.springframework.boot</groupId>
++        <artifactId>spring-boot-starter-data-jpa</artifactId>
++    </dependency>
++
++    <dependency>
++        <groupId>org.springframework.boot</groupId>
++        <artifactId>spring-boot-starter-validation</artifactId>
++    </dependency>
++
++    <dependency>
++        <groupId>com.h2database</groupId>
++        <artifactId>h2</artifactId>
++        <scope>runtime</scope>
++    </dependency>
+     </dependencies>
+ 
+     <build>
+diff --git a/src/main/java/com/schoolerp/app/controller/StudentController.java b/src/main/java/com/schoolerp/app/controller/StudentController.java
+index 193e28d..f28f148 100644
+--- a/src/main/java/com/schoolerp/app/controller/StudentController.java
++++ b/src/main/java/com/schoolerp/app/controller/StudentController.java
+@@ -4,9 +4,8 @@ import org.springframework.beans.factory.annotation.Autowired;
+ import org.springframework.web.bind.annotation.GetMapping;
+ import org.springframework.web.bind.annotation.RequestMapping;
+ import org.springframework.web.bind.annotation.RestController;
+-
+ import com.schoolerp.app.service.StudentService;
+-
++import com.schoolerp.app.entity.Student;
+ @RestController
+ @RequestMapping("/students")
+ public class StudentController {
+@@ -15,9 +14,8 @@ public class StudentController {
+     private StudentService studentService;
+ 
+     // Existing handler methods remain unchanged
+-
+     @GetMapping("/health")
+     public String health() {
+         return "ok";
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/src/main/java/com/schoolerp/app/repository/StudentRepository.java b/src/main/java/com/schoolerp/app/repository/StudentRepository.java
+index 470962e..945b9fc 100644
+--- a/src/main/java/com/schoolerp/app/repository/StudentRepository.java
++++ b/src/main/java/com/schoolerp/app/repository/StudentRepository.java
+@@ -6,4 +6,4 @@ import java.util.Optional;
+ 
+ public interface StudentRepository extends JpaRepository<Student, Long> {
+     Optional<Student> findByEmail(String email);
+-}
+\ No newline at end of file
++}
+diff --git a/src/main/java/com/schoolerp/app/service/StudentService.java b/src/main/java/com/schoolerp/app/service/StudentService.java
+index e0686fb..863d2f4 100644
+--- a/src/main/java/com/schoolerp/app/service/StudentService.java
++++ b/src/main/java/com/schoolerp/app/service/StudentService.java
+@@ -3,9 +3,9 @@ package com.schoolerp.app.service;
+ import org.springframework.stereotype.Service;
+ import org.springframework.beans.factory.annotation.Autowired;
+ import com.schoolerp.app.repository.StudentRepository;
+-import com.schoolerp.app.model.Student;
+ import java.util.List;
+ import java.util.Optional;
++import com.schoolerp.app.entity.Student;
+ 
+ @Service
+ public class StudentService {
+@@ -42,4 +42,4 @@ public class StudentService {
+     public long countStudents() {
+         return studentRepository.count();
+     }
+-}
+\ No newline at end of file
++}

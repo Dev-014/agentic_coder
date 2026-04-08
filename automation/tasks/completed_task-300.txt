@@ -1,0 +1,24 @@
+TASK_ID: 300
+
+OBJECTIVE:
+Add a new StudentService and StudentController.
+
+REQUIREMENTS:
+
+1. Create a service class:
+   - Package: service
+   - Class name: StudentService
+   - Method: getStatus()
+   - Return: "student-service-active"
+
+2. Create a controller:
+   - Package: controller
+   - Class name: StudentController
+   - GET endpoint: /students/status
+   - Inject StudentService via constructor
+   - Return the value from getStatus()
+
+3. Use Spring annotations properly.
+4. No DTOs.
+5. No database.
+6. Keep implementation minimal and production safe.

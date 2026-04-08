@@ -1,0 +1,6 @@
+TASK_ID: 002
+TYPE: SYSTEM
+ACTION: STATUS_CHECK
+DESCRIPTION: Capture automation self-awareness snapshot
+TARGET: automation
+STATUS: NEW

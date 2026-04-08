@@ -1,0 +1,76 @@
+diff --git a/src/main/java/com/schoolerp/app/Application.java b/src/main/java/com/schoolerp/app/Application.java
+index 6d166fc..b0d248e 100644
+--- a/src/main/java/com/schoolerp/app/Application.java
++++ b/src/main/java/com/schoolerp/app/Application.java
+@@ -9,11 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
+ @RestController
+ public class Application {
+ 
+-    @GetMapping("/version")
+-    public String version() {
+-        return "v1";
+-    }
+-
+ 
+     @GetMapping("/health")
+     public String health() {
+diff --git a/src/main/java/com/schoolerp/app/controller/HealthCheckController.java b/src/main/java/com/schoolerp/app/controller/HealthCheckController.java
+new file mode 100644
+index 0000000..2c98637
+--- /dev/null
++++ b/src/main/java/com/schoolerp/app/controller/HealthCheckController.java
+@@ -0,0 +1,13 @@
++package com.schoolerp.app.controller;
++
++import org.springframework.web.bind.annotation.GetMapping;
++import org.springframework.web.bind.annotation.RestController;
++
++@RestController
++public class HealthCheckController {
++
++    @GetMapping("/healthz")
++    public String healthCheck() {
++        return "healthy";
++    }
++}
+diff --git a/src/main/java/com/schoolerp/app/controller/VersionController.java b/src/main/java/com/schoolerp/app/controller/VersionController.java
+new file mode 100644
+index 0000000..79d2e3d
+--- /dev/null
++++ b/src/main/java/com/schoolerp/app/controller/VersionController.java
+@@ -0,0 +1,14 @@
++package com.schoolerp.app.controller;
++
++import org.springframework.http.ResponseEntity;
++import org.springframework.web.bind.annotation.GetMapping;
++import org.springframework.web.bind.annotation.RestController;
++
++@RestController
++public class VersionController {
++
++    @GetMapping("/version")
++    public ResponseEntity<String> getVersion() {
++        return ResponseEntity.ok("v1");
++    }
++}
+diff --git a/target/classes/com/schoolerp/app/Application.class b/target/classes/com/schoolerp/app/Application.class
+index 1400f5b..46264bd 100644
+Binary files a/target/classes/com/schoolerp/app/Application.class and b/target/classes/com/schoolerp/app/Application.class differ
+diff --git a/target/classes/com/schoolerp/app/controller/VersionController.class b/target/classes/com/schoolerp/app/controller/VersionController.class
+new file mode 100644
+index 0000000..f0f884b
+Binary files /dev/null and b/target/classes/com/schoolerp/app/controller/VersionController.class differ
+diff --git a/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst b/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst
+index 48a4906..8b57677 100644
+--- a/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst
++++ b/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst
+@@ -1 +1,2 @@
++com/schoolerp/app/controller/VersionController.class
+ com/schoolerp/app/Application.class
+diff --git a/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst b/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst
+index 712720c..6edb8b1 100644
+--- a/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst
++++ b/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst
+@@ -1 +1,2 @@
+ /school-erp/backend-java/src/main/java/com/schoolerp/app/Application.java
++/school-erp/backend-java/src/main/java/com/schoolerp/app/controller/VersionController.java

@@ -1,0 +1,30 @@
+PLAN_FOR_TASK: 900
+**Implementation Steps**
+
+1. **Create Service Package**
+   - Add a new package `com.schoolerp.app.service` under the project source tree.
+
+2. **Add `StudentService` Class**
+   - Inside the new package, create a class named `StudentService`.
+   - Declare the class as a Spring `@Service` component.
+   - Implement a public method:
+     - Signature: `public String findStudentById(long id)`
+     - Logic:
+       - If `id` is less than or equal to `0`, throw an `IllegalArgumentException` with the message `"Invalid student id"`.
+       - Otherwise, return the string `"student-"` concatenated with the provided `id`.
+
+3. **Refactor `StudentController`**
+   - Remove any existing validation or business logic that checks the `id` value.
+   - Add a private final field of type `StudentService`.
+   - Use constructor injection to receive an instance of `StudentService` and assign it to the field.
+   - In the endpoint method that handles the request for a student by ID:
+     - Call `studentService.findStudentById(id)` to obtain the result.
+     - Return the result wrapped in `ResponseEntity.ok(...)`.
+
+4. **Verify Integration**
+   - Ensure that the controller’s request mapping, method signatures, and response types remain unchanged except for the removal of the inline validation.
+   - Confirm that Spring can autowire `StudentService` into the controller (component scanning includes the new service package).
+
+5. **Testing**
+   - Run existing unit/integration tests to confirm that behavior is unchanged for valid IDs.
+   - Add or update tests to verify that an `IllegalArgumentException` is thrown for non‑positive IDs and that it is handled by the existing `GlobalExceptionHandler`.

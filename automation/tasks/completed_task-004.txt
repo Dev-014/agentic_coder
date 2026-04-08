@@ -1,0 +1,6 @@
+TASK_ID: 004
+TYPE: AUTOMATION
+ACTION: CONNECT_PIPELINE
+DESCRIPTION: Update run.sh to automatically invoke planner.sh and executor.sh for each task and generate an execution report.
+TARGET: clawbot
+STATUS: NEW

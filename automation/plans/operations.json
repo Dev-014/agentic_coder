@@ -1,0 +1,8 @@
+[
+  {
+    "file": "src/main/java/com/schoolerp/app/service/StudentService.java",
+    "type": "add_method",
+    "class": "StudentService",
+    "code": "public String ping() {\n    return \"pong\";\n}"
+  }
+]

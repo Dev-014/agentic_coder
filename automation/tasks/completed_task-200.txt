@@ -1,0 +1,93 @@
+TASK_ID: 200
+
+OBJECTIVE:
+Perform 5 backend modifications in Spring Boot project.
+
+PROJECT_ROOT:
+backend-java
+
+BASE_PACKAGE:
+com.schoolerp.app
+
+----------------------------------------
+TASK 1: ADD NEW API
+----------------------------------------
+Create a new REST API for managing Courses.
+
+Create:
+- Entity: Course
+- Controller: CourseController
+- Service: CourseService
+
+Fields:
+- id (Long)
+- name (String, required)
+- code (String, required, unique)
+- credits (Integer, must be >=1)
+
+Endpoints:
+- POST /api/courses
+- GET /api/courses
+- GET /api/courses/{id}
+
+----------------------------------------
+TASK 2: MODIFY API
+----------------------------------------
+Modify GET /api/courses
+
+Change:
+Instead of returning List<Course>,
+Return List<CourseResponseDTO>
+
+Create DTO:
+CourseResponseDTO:
+- id
+- name
+- code
+
+Do NOT return credits field.
+
+----------------------------------------
+TASK 3: ADD SERVICE LOGIC
+----------------------------------------
+In CourseService:
+
+Add method:
+public Course findByCode(String code)
+
+Add endpoint:
+GET /api/courses/code/{code}
+
+----------------------------------------
+TASK 4: MODIFY RETURN TYPE
+----------------------------------------
+Modify POST /api/courses
+
+Change return type:
+From: Course
+To: ResponseEntity<CourseResponseDTO>
+
+Return:
+- HTTP 201 CREATED
+- Body: CourseResponseDTO
+
+----------------------------------------
+TASK 5: ADD VALIDATION
+----------------------------------------
+Add validation:
+
+In Course entity:
+
+- name → @NotBlank
+- code → @NotBlank
+- credits → @Min(1)
+
+In Controller:
+Use @Valid on request body.
+
+If validation fails:
+Return 400 BAD REQUEST.
+
+----------------------------------------
+END OF TASK
+----------------------------------------

@@ -1,0 +1,4 @@
+PLAN_FOR_TASK: 700
+ 1. Create a new class `HealthCheckController` in the `controller` package.
+2. Implement a GET endpoint mapped to the path `/healthz`.
+3. Ensure the endpoint returns the string "healthy" as the response.

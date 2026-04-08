@@ -1,0 +1,6 @@
+PLAN_FOR_TASK: 303
+ 1. **Modify StudentController**: Add a new GET mapping for the endpoint `/students/{id}`.
+2. **Implement ID Validation**: Check if the provided `id` is less than or equal to 0. If true, return a ResponseEntity with HTTP 400 status and the body "invalid-id".
+3. **Return Student Details**: If the `id` is greater than 0, return a ResponseEntity with HTTP 200 status and the body "student-" followed by the provided `id`.
+4. **Ensure Correct Package**: Place the modified StudentController in the correct base package.
+5. **Git Compliance**: Ensure changes adhere to strict git diff rules, focusing only on the necessary modifications to the StudentController.

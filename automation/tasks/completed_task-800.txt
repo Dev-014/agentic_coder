@@ -1,0 +1,33 @@
+TASK_ID: 800
+
+Create a global exception handler.
+
+Requirements:
+
+1. Create package:
+   com.schoolerp.app.exception
+
+2. Create class:
+   GlobalExceptionHandler
+
+3. The class must be located at:
+   src/main/java/com/schoolerp/app/exception/GlobalExceptionHandler.java
+
+4. Add annotation:
+   @RestControllerAdvice
+
+5. Handle:
+   IllegalArgumentException
+
+6. When IllegalArgumentException is thrown, return:
+
+   HTTP 400
+   body: "error-invalid-request"
+
+7. Modify existing file:
+   src/main/java/com/schoolerp/app/controller/StudentController.java
+
+8. If id <= 0
+   throw new IllegalArgumentException("Invalid student id");
+
+9. Do NOT modify Application class.

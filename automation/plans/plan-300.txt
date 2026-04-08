@@ -1,0 +1,10 @@
+PLAN_FOR_TASK: 300
+ 1. Create `StudentService` class in the `service` package with a `getStatus()` method returning "student-service-active". Annotate the class with `@Service`.
+
+2. Create `StudentController` class in the `controller` package with a GET endpoint `/students/status`. Annotate the class with `@RestController` and `@RequestMapping("/students")`. Inject `StudentService` via constructor injection. The endpoint should return the result of `studentService.getStatus()`.
+
+3. Ensure proper Spring Boot application setup with a main class annotated with `@SpringBootApplication`.
+
+4. Validate that no DTOs are used and no database configuration is present.
+
+5. Review the implementation for minimalism and production safety considerations (e.g., proper error handling, appropriate logging).

@@ -1,0 +1,8 @@
+Create a new controller named SystemStatusController.
+
+Add endpoint:
+
+GET /system/status
+
+Return ResponseEntity<String> with message:
+"System operational".

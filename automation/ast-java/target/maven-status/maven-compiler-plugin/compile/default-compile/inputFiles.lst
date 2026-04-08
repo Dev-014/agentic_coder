@@ -1,0 +1,8 @@
+/root/automation/ast-java/src/main/java/com/clawbot/ast/OperationType.java
+/root/automation/ast-java/src/main/java/com/clawbot/ast/BackupManager.java
+/root/automation/ast-java/src/main/java/com/clawbot/ast/AstModifier.java
+/root/automation/ast-java/src/main/java/com/clawbot/ast/ProjectRefactorEngine.java
+/root/automation/ast-java/src/main/java/com/clawbot/ast/FileMover.java
+/root/automation/ast-java/src/main/java/com/clawbot/ast/AstEngine.java
+/root/automation/ast-java/src/main/java/com/clawbot/ast/ProjectIndexer.java
+/root/automation/ast-java/src/main/java/com/clawbot/ast/AstOperation.java

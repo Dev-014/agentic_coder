@@ -1,0 +1,6 @@
+TASK_ID: 008
+TYPE: BACKEND
+ACTION: ADD_API
+DESCRIPTION: Create a new GET API /ping that returns "pong".
+TARGET: backend-java
+STATUS: NEW

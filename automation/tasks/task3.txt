@@ -1,0 +1,11 @@
+Add a new API endpoint to get all students.
+
+Requirements:
+
+1. Add a GET endpoint in StudentController.
+2. Endpoint path should be /students.
+3. The controller should call StudentService.
+4. StudentService should fetch data from StudentRepository.
+5. Return List<Student>.
+6. Do not modify existing methods.
+7. Only add new methods if required.

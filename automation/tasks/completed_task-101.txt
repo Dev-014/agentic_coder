@@ -1,0 +1,6 @@
+TASK_ID: 101
+TYPE: BACKEND
+ACTION: ADD_API
+DESCRIPTION: Create a new GET API /stage1 that returns "ok-stage1".
+TARGET: backend-java
+STATUS: NEW

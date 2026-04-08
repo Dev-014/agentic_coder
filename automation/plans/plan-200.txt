@@ -1,0 +1,27 @@
+PLAN_FOR_TASK: 200
+ Here are the high-level implementation steps for the given tasks:
+
+**TASK 1: ADD NEW API**
+
+1. Create `Course` entity with fields `id`, `name`, `code`, and `credits`, including appropriate annotations for validation and JPA mapping.
+2. Create `CourseController` with endpoints for POST, GET all, and GET by ID.
+3. Create `CourseService` with basic CRUD operations and necessary business logic.
+
+**TASK 2: MODIFY API**
+
+1. Create `CourseResponseDTO` class with fields `id`, `name`, and `code`.
+2. Modify the GET `/api/courses` endpoint to return a list of `CourseResponseDTO` instead of `Course` entities.
+
+**TASK 3: ADD SERVICE LOGIC**
+
+1. Implement `findByCode` method in `CourseService` to retrieve a course by its code.
+2. Add a new endpoint `GET /api/courses/code/{code}` in `CourseController` to handle the new functionality.
+
+**TASK 4: MODIFY RETURN TYPE**
+
+1. Update the POST `/api/courses` endpoint to return a `ResponseEntity<CourseResponseDTO>` with HTTP status 201 CREATED.
+2. Map the created `Course` entity to `CourseResponseDTO` before returning it in the response body.
+
+**TASK 5: ADD VALIDATION**
+
+1. Add validation annotations (`@NotBlank`, `@

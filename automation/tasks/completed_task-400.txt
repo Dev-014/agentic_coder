@@ -1,0 +1,2 @@
+TASK_ID: 400
+Add new GET API /health2 that returns "ok-health2"

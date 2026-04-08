@@ -1,0 +1,7 @@
+Add a feature to count total students.
+
+Steps:
+1. Add method long countStudents() in StudentService.
+2. Use StudentRepository.count().
+3. Create endpoint GET /students/count in StudentController.
+4. Return ResponseEntity<Long>.

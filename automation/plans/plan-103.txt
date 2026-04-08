@@ -1,0 +1,5 @@
+PLAN_FOR_TASK: 103
+ 1. Create a new Java class `StageService` in the `service` package.
+2. Implement the `getMessage()` method within the `StageService` class.
+3. Ensure the `getMessage()` method returns the string "service-active".
+4. Integrate the `StageService` class into the existing backend Java service structure.

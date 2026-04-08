@@ -1,0 +1,11 @@
+Add a new API endpoint to search students by email.
+
+Requirements:
+
+1. Endpoint: GET /students/search
+2. Accept request parameter "email"
+3. Add method findByEmail(String email) in StudentRepository if not present
+4. Add method getStudentByEmail(String email) in StudentService
+5. Add controller endpoint in StudentController
+6. Return Student object
+7. Do not modify existing methods

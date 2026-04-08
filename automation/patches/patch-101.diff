@@ -1,0 +1,19 @@
+diff --git a/src/main/java/com/schoolerp/app/controller/Stage1Controller.java
+new file mode 100644
+index 0000000..1234567
+--- /dev/null
++++ b/src/main/java/com/schoolerp/app/controller/Stage1Controller.java
+@@ -0,0 +1,25 @@
++package com.schoolerp.app.controller;
++
++import org.springframework.web.bind.annotation.GetMapping;
++import org.springframework.web.bind.annotation.RestController;
++
++@RestController
++public class Stage1Controller {
++
++    @GetMapping("/stage1")
++    public String getStage1() {
++        return "ok-stage1";
++    }
++}

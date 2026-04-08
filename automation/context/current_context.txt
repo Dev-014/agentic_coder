@@ -1,0 +1,78 @@
+PROJECT FILE STRUCTURE
+=======Context updated: /root/automation/context/current_context.txt
+udentRepository.java
+/src/main/java/com/schoolerp/app/controller/VersionController.java
+/src/main/java/com/schoolerp/app/controller/HealthCheckController.java
+/src/main/java/com/schoolerp/app/controller/StudentController.java
+/src/main/java/com/schoolerp/app/service/StudentService.java
+/src/main/java/com/schoolerp/app/dto/StudentCreateRequest.java
+/src/main/java/com/schoolerp/app/exception/GlobalExceptionHandler.java
+/src/main/java/com/schoolerp/app/exception/StudentNotFoundException.java
+/src/main/java/com/schoolerp/app/entity/Student.java
+/src/main/java/com/schoolerp/app/Application.java
+
+PROJECT CLASS STRUCTURE
+======================
+
+Class: StudentRepository
+  Method: findByEmail
+  Method: findAverageAge
+
+Class: VersionController
+  Method: getVersion
+  Annotation: @RestController
+
+Class: HealthCheckController
+  Method: healthCheck
+  Annotation: @RestController
+
+Class: StudentController
+  Method: health
+  Method: getVersion
+  Method: getStudentCount
+  Method: getAllStudents
+  Method: getAverageAge
+  Method: getStudentByEmail
+  Method: searchStudentByEmail
+  Annotation: @RestController
+  Annotation: @RequestMapping
+
+Class: StudentService
+  Method: getAllStudents
+  Method: getStudentById
+  Method: createStudent
+  Method: updateStudent
+  Method: deleteStudent
+  Method: getStudentCount
+  Method: getAverageAge
+  Method: getStudentByEmail
+  Annotation: @Service
+
+Class: StudentCreateRequest
+  Method: getName
+  Method: setName
+  Method: getEmail
+  Method: setEmail
+
+Class: GlobalExceptionHandler
+  Method: handleValidationException
+  Method: handleStudentNotFoundException
+  Annotation: @ControllerAdvice
+
+Class: StudentNotFoundException
+
+Class: Student
+  Method: getId
+  Method: setId
+  Method: getName
+  Method: setName
+  Method: getEmail
+  Method: setEmail
+  Annotation: @Entity
+  Annotation: @Table
+
+Class: Application
+  Method: health
+  Method: main
+  Annotation: @SpringBootApplication
+  Annotation: @RestController

@@ -1,0 +1,36 @@
+TASK_ID: 900
+
+Create a proper Student service layer and refactor controller to use it.
+
+Requirements:
+
+1. Create package:
+
+com.schoolerp.app.service
+
+2. Create class:
+
+StudentService
+
+3. In StudentService create method:
+
+public String findStudentById(long id)
+
+Logic:
+- If id <= 0 → throw IllegalArgumentException("Invalid student id")
+- Otherwise return "student-" + id
+
+4. Modify StudentController:
+
+- Remove validation logic from controller
+- Inject StudentService using constructor injection
+- Call studentService.findStudentById(id)
+- Return ResponseEntity.ok(result)
+
+5. Do NOT modify any other controller.
+
+6. Do NOT modify GlobalExceptionHandler.
+
+7. Return FULL updated content of:
+   - StudentController
+   - StudentService

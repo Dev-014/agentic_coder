@@ -1,0 +1,7 @@
+TASK_ID: 601
+
+Create new StudentController under controller package.
+
+Add GET endpoint:
+
+/students/ping → returns "pong"

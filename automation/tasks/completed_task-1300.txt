@@ -1,0 +1,29 @@
+TASK_ID: 1300
+Objective
+
+Add ONLY a new endpoint:
+
+GET /students/health
+
+Return:
+
+"ok"
+Strict Rules
+
+DO NOT modify any existing method
+
+DO NOT reorder imports
+
+DO NOT add @Autowired
+
+DO NOT modify service
+
+DO NOT modify exception handler
+
+DO NOT change return types
+
+DO NOT touch countStudents
+
+DO NOT modify DTO usage
+
+Only add 1 method in StudentController

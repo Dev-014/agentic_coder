@@ -1,0 +1,17 @@
+PLAN_FOR_TASK: 1300
+**Implementation Steps**
+
+1. **Locate the controller**  
+   - Open the `StudentController` class file.
+
+2. **Add a new handler method**  
+   - Insert a single public method inside the class (anywhere that does not affect existing code ordering).  
+   - Annotate the method with `@GetMapping("/health")`.  
+   - Define the method to return a plain `String`.  
+   - Inside the method body, simply `return "ok";`.
+
+3. **Verify compilation**  
+   - Ensure the new method does not introduce any new imports or require additional dependencies.  
+   - Confirm that the method signature matches the existing controller style (e.g., visibility, naming conventions) without altering other members.
+
+4. **Run tests** (if any) to confirm that the new endpoint is reachable and returns the expected response.

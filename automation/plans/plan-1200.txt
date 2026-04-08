@@ -1,0 +1,25 @@
+PLAN_FOR_TASK: 1200
+**Implementation Steps**
+
+1. **StudentService**
+   - Open the service class.
+   - Add a new public method `long countStudents()`.
+   - Inside the method, call `studentRepository.count()` and return the result.
+   - Ensure the method is placed alongside existing service methods without altering any of them.
+
+2. **StudentController**
+   - Open the controller class.
+   - Add a new handler method annotated with `@GetMapping("/count")`.
+   - Define the method to return `ResponseEntity<Long>`.
+   - Inside the method, invoke `studentService.countStudents()` and wrap the returned value with `ResponseEntity.ok(...)`.
+   - Keep the method signature and annotations consistent with the rest of the controller.
+
+3. **Dependency Wiring**
+   - Verify that `StudentService` is already injected into `StudentController` (e.g., via `@Autowired` or constructor injection). No changes needed if it already exists.
+
+4. **Compilation Check**
+   - Ensure the new method signatures do not conflict with existing ones.
+   - Confirm that no imports, DTOs, validation annotations, exception handling, or response messages are altered.
+
+5. **Run Tests / Build**
+   - Execute the project’s build to confirm the new endpoint compiles and integrates correctly. (No code changes beyond the steps above.)
